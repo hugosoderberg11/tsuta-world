@@ -1,0 +1,24 @@
+# Apache / Xserver. Keeps extensionless article URLs without Vercel rewrites.
+# Real directories (index.html) are served as-is. Existing .html files
+# also answer at /path and /path/ (old WordPress URLs end with a slash).
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Contact API: Vercel uses api/contact.js. On Apache this file handles the same path.
+RewriteRule ^api/contact/?$ api/contact.php [L]
+
+# Old misspelled article URLs that were also served on the old site / vercel.json.
+RewriteRule ^lp/vau/video-dx-elearning/?$ lp/vau/video-dx-elerning.html [L]
+RewriteRule ^lp/vau/salesaldx/?$ lp/vau/salesaidx.html [L]
+
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# /path and /path/ -> /path.html (checked against the document root so the
+# trailing-slash form of old URLs such as /lp/vau/salesaidx/ resolves too).
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(.+?)/?$ $1.html [L]
+</IfModule>

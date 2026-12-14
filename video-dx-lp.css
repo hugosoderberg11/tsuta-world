@@ -670,3 +670,96 @@ body.sales-ai-lp-page .sales-ai-price-label {
     width: 100%;
   }
 }
+
+/* Long-form article text migrated from the old TSUTA-WORLD articles (video-utilization). */
+body.vdx-lp-page .vdx-prose {
+  max-width: 52em;
+  margin-top: 28px;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+body.vdx-lp-page .vdx-prose > :first-child {
+  margin-top: 0;
+}
+
+body.vdx-lp-page .vdx-prose h2 {
+  margin: 0 0 20px;
+}
+
+body.vdx-lp-page .vdx-prose h3 {
+  margin: 40px 0 14px;
+  padding-left: 14px;
+  border-left: 4px solid var(--vdx-accent);
+  font-size: clamp(18px, 2vw, 22px);
+  line-height: 1.5;
+}
+
+body.vdx-lp-page .vdx-prose h4 {
+  margin: 28px 0 10px;
+  font-size: clamp(16px, 1.7vw, 18px);
+  color: var(--vdx-accent);
+  line-height: 1.5;
+}
+
+body.vdx-lp-page .vdx-prose p {
+  margin: 0 0 1em;
+}
+
+body.vdx-lp-page .vdx-prose ul,
+body.vdx-lp-page .vdx-prose ol {
+  margin: 0 0 1.2em;
+  padding-left: 1.4em;
+}
+
+body.vdx-lp-page .vdx-prose li {
+  margin-bottom: 0.6em;
+}
+
+body.vdx-lp-page .vdx-prose .vdx-banner,
+body.vdx-lp-page .vdx-section-inner > .vdx-banner {
+  margin: 28px 0;
+}
+
+body.vdx-lp-page .vdx-hero-title--article {
+  overflow-wrap: anywhere;
+}
+
+body.vdx-lp-page .vdx-cta-band .fslp-display {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+body.vdx-lp-page .vdx-price-box .vdx-price-sub + .vdx-price-sub {
+  margin-top: 4px;
+}
+
+/* The site uses word-break: keep-all; long Japanese runs in the migrated text
+   must still wrap inside cards and narrow screens. */
+body.vdx-lp-page .vdx-issue-card,
+body.vdx-lp-page .vdx-skill-row,
+body.vdx-lp-page .vdx-prose,
+body.vdx-lp-page .vdx-curriculum,
+body.vdx-lp-page .sales-ai-lead,
+body.vdx-lp-page .vdx-price-box,
+body.vdx-lp-page .vdx-cta-band {
+  overflow-wrap: anywhere;
+}
+
+body.vdx-lp-page .vdx-section .fslp-style-title,
+body.vdx-lp-page .fslp-concept h2 {
+  overflow-wrap: anywhere;
+}
+
+body.vdx-lp-page .fslp {
+  overflow-wrap: anywhere;
+}
+
+body.sales-ai-lp-page .sales-ai-curriculum-list,
+body.sales-ai-lp-page .sales-ai-format,
+body.vdx-lp-page .vdx-curriculum {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+body.sales-ai-lp-page .sales-ai-curriculum-list li {
+  overflow-wrap: anywhere;
+}

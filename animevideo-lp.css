@@ -181,9 +181,13 @@ body.av-lp-page .avlp-quote cite {
 }
 
 body.av-lp-page #voice .fslp-style-grid {
-  grid-template-columns: minmax(260px, 0.62fr) minmax(560px, 1.38fr);
+  grid-template-columns: minmax(380px, 0.72fr) minmax(480px, 1.28fr);
   gap: 48px;
   align-items: start;
+}
+
+body.av-lp-page #voice .fslp-style-title .avlp-voice-line {
+  white-space: nowrap;
 }
 
 body.av-lp-page #voice .fslp-style-visual {

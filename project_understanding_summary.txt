@@ -1,5 +1,20 @@
 # Project Understanding Summary
 
+## TSUTA-WORLD MEDIA (investigated 2026-12-14, not ported)
+- Live magazine is a separate WordPress at `https://tsuta-world.com/lp/vau/` (REST: `/lp/vau/wp-json/wp/v2/posts`). It is not the corporate site's 72 news posts.
+- 4,115 posts. Categories: 採用求人関連 3,795 / 動画制作 144 / 動画活用 91 / 動画広告 81 / 説明用アニメ動画 6 / マーケティング 6 / 広告代理店 2 / 売上 1 / 未分類 1. Sampled bodies are unique (about 2,000–7,000 characters), not one repeated article.
+- Listing: teal line 「TikTok採用やSNS採用など、採用に関する疑問点をあらゆる採用課題から解説します。」, title TSUTA-WORLD MEDIA, 3-column cards (image, category, title, excerpt), sidebar (search, TikTok採用, バズステップ, 問い合わせ, phone 03-6722-6776), pager to page 275.
+- Article: breadcrumb, category pill, H1, reading time, author TSUTA-WORLD, hero image, contents TOC, body, same sidebar. Example `kanriaidx` body is the curriculum article (20 chapters, fee 440,000円税込), not the designed training LP.
+- The new site's `/lp/vau/` is only the top 9 of 動画活用 in the corporate list style. Six of those still open the designed LPs. That is not this magazine.
+
+## Recent edits (2026-12-14)
+- `animevideo.html` VOICE title: 「わかりやすく、」 stays on one line (`avlp-voice-line` nowrap). Left column of `#voice` is at least 380px so the 52px title fits. `animevideo-lp.css?v=8`.
+
+## 記事 / 動画活用 (implemented 2026-12-14, not deployed)
+- Company news stays `post.html`. 記事 is a separate section: `lp/vau/index.html` (`/lp/vau/`). Category 動画活用 is `lp/vau/category/video-utilization/index.html`. Header and footer link to 記事, not to 動画活用 as its own nav item.
+- Top 9 of the old category, same order. Six existing LPs kept their design. New pages: `lp/vau/kanriaidx/`, `lp/vau/eigyoudx/`, `lp/vau/video-dx/` (not `video-dx-elerning`). Images in `assets/video-utilization/`, `assets/kanri-ai/`, `assets/eigyo-dx/`, `assets/video-dx-course/`.
+- Clean URLs are real directories plus root `.htaccess` (Apache/Xserver) mapping extensionless paths to existing `.html`. `vercel.json` was not changed. Contact mail: Vercel still uses `api/contact.js`; Xserver uses `api/contact.php` at the same `/api/contact` path. Local `python3 -m http.server` does not send mail.
+
 ## Recent edits (2026-10-08)
 - `contact.html` / `site.css?v=ct1`: 上部KV画像（`contact-kv`）を削除。`corp-hero`（CONTACT／お問い合わせ＋リード文）に差し替え。フォーム・会社情報の幅・文字サイズ・入力欄を `.contact-page` で拡大（main max-width 1240px）。
 - `recruit.html` / `recruit-lp.css?v=4`: Indeed応募CTA（ヒーロー・応募バンド）を削除し、`contact.html` への「お問い合わせフォームへ」ボタンに統一（`.rc-btn-contact`）。
@@ -7,7 +22,7 @@
 - `company.html` / `site.css`: 代表キャッチコピーを明示2行（従業員が／抱えている…解決する会社です）。`max-width: 14em` 解除、2行目 `nowrap` + 狭い画面用 `clamp` で「解決する」の途中改行を防止。
 
 ## Recent edits (2026-10-07)
-- Training LP heroes (video-dx, salesaidx, backoffiseai, markeai, createai, engeneer_creative): small 「動画活用」 pill under the English kicker links to `https://tsuta-world.com/lp/vau/category/video-utilization/`. Style: `.vdx-video-util` in `video-dx-lp.css`.
+- Training LP heroes (video-dx, salesaidx, backoffiseai, markeai, createai, engeneer_creative): small 「動画活用」 pill under the English kicker. As of 2026-12-14 it points at `/lp/vau/category/video-utilization/`. Style: `.vdx-video-util` in `video-dx-lp.css`.
 - `privacy-policy.html` + `privacy-policy.css`: standalone プライバシーポリシー (第1条〜第10条全文). `vercel.json` rewrites `/privacy-policy/`. Sitewide footer links to `privacy-policy.html` (LP pages use `/privacy-policy.html`).
 - `lp/vau/engeneer_creative.html` + `assets/engeneer-creative/` (hero from WP 2026-09; format shared): エンジニア向け｜AI×クリエイティブ開発研修 LP. 24 curriculum items; no separate curriculum banner on live WP; instructor text only. `vercel.json` rewrites `/lp/vau/engeneer_creative/` (slug spelling matches WordPress). Footer: below 制作向け研修.
 - `lp/vau/createai.html` + `assets/create-ai/` (hero, curriculum; format shared): 制作部向け｜AI×クリエイティブ制作効率化研修 LP. 30 curriculum items; instructor text only. `vercel.json` rewrites `/lp/vau/createai/`. Footer: below マーケ向け研修 on all pages.
@@ -275,10 +290,12 @@ Claude export of a static TSUTA-WORLD corporate site. Not a Node/npm app. Previe
 - FOLLOW US: Instagram / YouTube / TikTok / X; privacy + sitemap; © 2026 TSUTA-WORLD Inc.
 
 ## Git
-Local repo initialized. Remote `origin` = https://github.com/hugosoderberg11/tsuta-world.git (empty, no commits yet). GitHub account connected in Cursor.
-`py -m http.server 5500`
-- TOP: http://localhost:5500/ (index.html)
-- Posts: http://localhost:5500/post.html
+Remote `origin` = https://github.com/hugosoderberg11/tsuta-world.git.
+Working branch is `main`, tracking `origin/main`, up to date at `57653b1` (2026-10-08) "Update company, contact, recruit, and training LP layouts for production deploy."
+`master` is the older initial static site (`623d618`). Local preview uses `main`.
+`python3 -m http.server 5500` (`package.json` script `dev` is `py -m http.server 5500`; macOS uses `python3`).
+- TOP: http://127.0.0.1:5500/ (`index.html`)
+- Posts: http://127.0.0.1:5500/post.html
 
 ## Recent edits (2026-08-20)
 - Client spec: footer restructure, subpages, news list/detail, AI training links.

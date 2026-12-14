@@ -1,0 +1,51 @@
+/* Article index and 動画活用 category. Scoped so company NEWS rows stay unchanged. */
+body.article-catalog a.post-list-item {
+  grid-template-columns: 128px 108px minmax(0, 1fr) 28px;
+}
+body.article-catalog .post-list-thumb {
+  width: 128px;
+  height: 72px;
+  object-fit: cover;
+  display: block;
+  background: #eef2f4;
+}
+body.article-catalog .article-category-block {
+  margin: 8px 0 28px;
+}
+body.article-catalog .article-category-block h2 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.4;
+}
+body.article-catalog .article-category-block h2 a {
+  color: #101418;
+}
+body.article-catalog .article-category-block h2 a:hover {
+  color: #1D4ED8;
+}
+body.article-catalog .article-category-lead {
+  margin: 0;
+  max-width: 40em;
+  color: #2e3136;
+  font-size: 15px;
+  line-height: 1.8;
+}
+@media (max-width: 720px) {
+  body.article-catalog a.post-list-item {
+    grid-template-columns: 88px minmax(0, 1fr) 24px;
+    gap: 6px 12px;
+  }
+  body.article-catalog .post-list-thumb {
+    width: 88px;
+    height: 56px;
+    grid-row: 1 / span 2;
+  }
+  body.article-catalog .post-list-date { grid-column: 2; }
+  body.article-catalog .post-list-title { grid-column: 2; }
+  body.article-catalog .post-list-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    align-self: center;
+  }
+}
