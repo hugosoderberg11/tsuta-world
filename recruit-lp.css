@@ -7,11 +7,11 @@ body{margin:0;background:#fff;color:#0B1B2B;font-family:"Zen Kaku Gothic New",sa
 .rc *{box-sizing:border-box}
 .hd{display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 120px;background:#fff;border-bottom:1px solid rgba(11,27,43,.08);position:sticky;top:0;z-index:5}
 .hd-logo img{width:188px;height:auto;display:block}
-.hd-nav{display:flex;align-items:center;gap:40px}
-.hd nav a{font-family:"Space Grotesk","Zen Kaku Gothic New",sans-serif;font-size:14px;font-weight:600;letter-spacing:.04em;color:#5A6878;display:inline-flex;align-items:center;min-height:44px}
-.hd nav a:hover{color:#0E4C92}
-.hd nav a:last-child{padding:0 22px;border-radius:999px;background:#0E4C92;color:#fff}
-.hd nav a:last-child:hover{background:#001722;color:#fff}
+.hd-nav{display:flex;align-items:center;gap:32px}
+.hd nav a{font-family:"Space Grotesk","Zen Kaku Gothic New",sans-serif;font-size:15px;font-weight:600;letter-spacing:.14em;color:#111318;display:inline-flex;align-items:center;min-height:44px}
+.hd nav a:hover{color:#1E4ED8}
+.hd nav a.hd-ct{gap:8px;padding:12px 24px;border-radius:999px;background:#1E4ED8;color:#fff;font-family:"Zen Kaku Gothic New",sans-serif;font-size:15px;letter-spacing:.04em}
+.hd nav a.hd-ct:hover{background:#163DB3;color:#fff}
 .hd-menu{display:none}
 .hero{padding:144px 120px 136px;background:#fff}
 .kicker{margin:0 0 28px;font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:600;letter-spacing:.24em;color:#0E4C92}
@@ -29,10 +29,12 @@ body{margin:0;background:#fff;color:#0B1B2B;font-family:"Zen Kaku Gothic New",sa
 .num{font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:600;letter-spacing:.12em;color:#0E4C92}
 .card h3{margin:20px 0;min-height:44px;font-family:"Shippori Mincho",serif;font-size:26px;font-weight:700;line-height:1.4;color:#0B1B2B}
 .card p{font-size:16px;line-height:1.9;color:#5A6878}
-.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
-.skill{padding-top:28px;border-top:2px solid #0E4C92}
-.skill .name{margin-top:16px;min-height:40px;font-family:"Shippori Mincho",serif;font-size:24px;font-weight:700;line-height:1.4;color:#0B1B2B}
-.note{margin:48px 0 0;max-width:880px;font-size:16px;line-height:1.9;color:#5A6878}
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:48px;margin-top:36px;padding-top:32px;border-top:1px solid rgba(11,27,43,.12)}
+.skill{padding:0;border:0}
+.skill .name{margin-top:12px;font-family:"Shippori Mincho",serif;font-size:22px;font-weight:700;line-height:1.4;color:#0B1B2B}
+#skills .sec-k{margin-bottom:20px}
+.note{margin:0;max-width:34em;font-size:16px;line-height:1.9;color:#5A6878}
+.note-keep{white-space:nowrap}
 .profile{margin:0;max-width:960px;font-family:"Shippori Mincho",serif;font-size:36px;font-weight:700;line-height:1.6;letter-spacing:.02em;color:#0B1B2B}
 .facts{margin:0;border-top:1px solid rgba(11,27,43,.12)}
 .fact{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:baseline;padding:28px 0;border-bottom:1px solid rgba(11,27,43,.1)}
@@ -53,6 +55,15 @@ body{margin:0;background:#fff;color:#0B1B2B;font-family:"Zen Kaku Gothic New",sa
 .ft ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
 .ft-legal{margin:32px 0 0}
 .ft-copy{margin:8px 0 0;font-size:14px}
+@media (max-width:1200px){
+.hd-nav{display:none}
+.hd-menu{display:block}
+.hd-menu summary{display:grid;place-items:center;width:44px;height:44px;list-style:none;cursor:pointer}
+.hd-menu summary::-webkit-details-marker{display:none}
+.hd-menu nav{position:absolute;top:88px;left:0;right:0;display:grid;padding:8px 24px 24px;background:#fff;border-bottom:1px solid rgba(11,27,43,.08)}
+.hd .hd-menu nav a{min-height:52px;font-size:16px;border-bottom:1px solid rgba(11,27,43,.08)}
+.hd .hd-menu nav a.hd-ct{margin-top:16px;justify-content:center;border:0}
+}
 @media (max-width:1100px){
 .hd,.hero,.band,.plain,.ft{padding-left:40px;padding-right:40px}
 .cards{grid-template-columns:1fr}
@@ -63,13 +74,9 @@ body{margin:0;background:#fff;color:#0B1B2B;font-family:"Zen Kaku Gothic New",sa
 @media (max-width:767px){
 .hd{height:64px;padding:0 24px}
 .hd-logo img{width:148px}
-.hd-nav{display:none}
-.hd-menu{display:block}
-.hd-menu summary{display:grid;place-items:center;width:44px;height:44px;list-style:none;cursor:pointer}
-.hd-menu summary::-webkit-details-marker{display:none}
-.hd-menu nav{position:absolute;top:64px;left:0;right:0;display:grid;padding:8px 24px 24px;background:#fff;border-bottom:1px solid rgba(11,27,43,.08)}
+.hd-menu nav{top:64px}
 .hd .hd-menu nav a{min-height:52px;font-size:16px;border-bottom:1px solid rgba(11,27,43,.08)}
-.hd .hd-menu nav a:last-child{margin-top:16px;justify-content:center;border:0}
+.hd .hd-menu nav a.hd-ct{margin-top:16px;justify-content:center;border:0}
 .hero{padding:72px 24px 80px}
 .kicker{margin-bottom:24px}
 .hero h1{font-size:36px;line-height:1.35}
@@ -82,8 +89,11 @@ body{margin:0;background:#fff;color:#0B1B2B;font-family:"Zen Kaku Gothic New",sa
 .card{padding:32px 24px}
 .card h3{margin:16px 0;min-height:0;font-size:22px}
 .card p{font-size:15px;line-height:1.85}
-.skills{grid-template-columns:1fr;gap:28px}
-.note{margin-top:36px;font-size:15px;line-height:1.85}
+.skills{grid-template-columns:1fr;gap:0;margin-top:28px;padding-top:0;border-top:0}
+.skill{padding:20px 0;border-bottom:1px solid rgba(11,27,43,.1)}
+.skill:last-child{padding-bottom:0;border-bottom:0}
+.skill .name{margin-top:8px;font-size:22px}
+.note{font-size:15px;line-height:1.85}
 .profile{font-size:28px}
 .fact{grid-template-columns:1fr;gap:8px;padding:20px 0}
 .fact dd{font-size:16px;line-height:1.7}
