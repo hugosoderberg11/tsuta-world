@@ -1,5 +1,19 @@
 # Project Understanding Summary
 
+## Recent edits (2026-12-16)
+- `recruit.html` rebuilt to the Claude Design export (採用情報 Desktop 1440 / Mobile 390). Self-contained `recruit-lp.css?v=5`. Same job copy and contact.html CTA. DETAILS leads with 給与 / 勤務時間 / 勤務地. Header and footer links stay. No Indeed form.
+- `apparel.html` rebuilt to the Claude Design export (TSUTA-WORLD Apparel). Self-contained `apparel-lp.css?v=9` (no `site.css` / `fanstep-lp.css` / `footer.css`). Same copy, brand links, two case studies, and `/api/contact` form. Header matches the other service pages (logo plus a pill CONTACT). Photos keep their full frame. Desktop 1440 and phone 390 use container queries.
+- `creative-marketing.html` rebuilt to the Claude Design export (クリエイティブ＆マーケティングLP 全面リデザイン). Self-contained `creative-marketing-lp.css?v=14` (no `site.css` / `fanstep-lp.css` / `footer.css`). Same copy, case studies, external links, and `/api/contact` form. Header matches the other service pages: text links plus a pill CONTACT (not the design's full-height edge button). CTA interview photo shows in full (`object-fit: contain`). Desktop 1440 and phone 390 use container queries. Hero and approach use the design camera crops (`hero-camera.jpg`, `approach-camera.jpg`); case photos stay the existing assets.
+
+- `animevideo.html` rebuilt to the Claude Design export (説明用アニメ動画LP 再設計). Self-contained `animevideo-lp.css?v=9` (no `site.css` / `fanstep-lp.css` / `footer.css`). Same copy, 10 categories / 75 YouTube works, voice assets, and `/api/contact` form. Header/footer links stay on this page. Desktop 1440 and phone 390 use container queries.
+- Voice images and works-thumb 06–17 and 69–75 were macOS dataless files (browser got 0 bytes). Restored readable bytes from the local `/tmp/tsuta-site` copy. No dataless files remain under `assets/animevideo/`.
+
+## Claude Design pass (requested 2026-12-16, prompts only, not implemented)
+- User wants several pages redesigned in Claude Design, keeping each page's colors, copy, and section order, and raising readability. Not an in-repo HTML edit yet.
+- Scope: `fanstep.html`, `animevideo.html`, `creative-marketing.html`, `apparel.html`, `company.html`, `recruit.html`. Top (`index.html`) and `contact.html` are out of this pass.
+- One prompt per page. Do not apply the anime-video brief to `index.html`.
+- Fanstep Claude Design pass stayed close to the current page because the prompt locked section order, colors, and copy. Next prompt keeps the words and asks for a new composition (hero split, issue as an index, one featured case). Fanstep contact facts stay 平日 10:00–19:00 and 2営業日以内. The phone number is not on `fanstep.html`.
+
 ## TSUTA-WORLD MEDIA (investigated 2026-12-14, not ported)
 - Live magazine is a separate WordPress at `https://tsuta-world.com/lp/vau/` (REST: `/lp/vau/wp-json/wp/v2/posts`). It is not the corporate site's 72 news posts.
 - 4,115 posts. Categories: 採用求人関連 3,795 / 動画制作 144 / 動画活用 91 / 動画広告 81 / 説明用アニメ動画 6 / マーケティング 6 / 広告代理店 2 / 売上 1 / 未分類 1. Sampled bodies are unique (about 2,000–7,000 characters), not one repeated article.

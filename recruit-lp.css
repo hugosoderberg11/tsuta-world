@@ -1,322 +1,96 @@
-/* Recruit page — aligned with TOP / service LP tokens. Scoped to body.recruit-page. */
-body.recruit-page #duties,
-body.recruit-page #skills,
-body.recruit-page #profile,
-body.recruit-page #requirements,
-body.recruit-page #apply {
-  scroll-margin-top: 96px;
+body{margin:0;background:#fff;color:#0B1B2B;font-family:"Zen Kaku Gothic New",sans-serif;font-size:16px;-webkit-font-smoothing:antialiased}
+.rc a{color:#0E4C92;text-decoration:none}
+.rc a:hover{color:#001722}
+.rc :is(h1,h2,h3,p){font-weight:inherit;margin:0}
+.rc :is(a,button,summary):focus-visible{outline:3px solid #0E4C92;outline-offset:3px}
+.rc{box-sizing:border-box}
+.rc *{box-sizing:border-box}
+.hd{display:flex;align-items:center;justify-content:space-between;height:88px;padding:0 120px;background:#fff;border-bottom:1px solid rgba(11,27,43,.08);position:sticky;top:0;z-index:5}
+.hd-logo img{width:188px;height:auto;display:block}
+.hd-nav{display:flex;align-items:center;gap:40px}
+.hd nav a{font-family:"Space Grotesk","Zen Kaku Gothic New",sans-serif;font-size:14px;font-weight:600;letter-spacing:.04em;color:#5A6878;display:inline-flex;align-items:center;min-height:44px}
+.hd nav a:hover{color:#0E4C92}
+.hd nav a:last-child{padding:0 22px;border-radius:999px;background:#0E4C92;color:#fff}
+.hd nav a:last-child:hover{background:#001722;color:#fff}
+.hd-menu{display:none}
+.hero{padding:144px 120px 136px;background:#fff}
+.kicker{margin:0 0 28px;font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:600;letter-spacing:.24em;color:#0E4C92}
+.hero h1{font-family:"Shippori Mincho",serif;font-weight:700;font-size:72px;line-height:1.3;letter-spacing:.02em;color:#0B1B2B}
+.hero h1 span{display:block;margin-top:12px;font-size:40px;font-weight:500;color:#5A6878}
+.rule{width:48px;height:2px;background:#0E4C92;margin:56px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;width:360px;height:60px;background:#0E4C92;color:#fff;border-radius:12px;font-size:16px;font-weight:700;letter-spacing:.04em}
+.rc a.btn{color:#fff}
+.rc a.btn:hover{background:#001722;color:#fff}
+.band{padding:112px 120px;background:#F4F7FB}
+.plain{padding:112px 120px;background:#fff}
+.sec-k{margin:0 0 56px;font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:600;letter-spacing:.24em;color:#0E4C92}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;align-items:stretch}
+.card{display:flex;flex-direction:column;min-height:380px;padding:48px 40px;background:#fff;border:1px solid rgba(11,27,43,.06);border-radius:12px;box-shadow:0 1px 2px rgba(11,27,43,.04)}
+.num{font-family:"Space Grotesk",sans-serif;font-size:14px;font-weight:600;letter-spacing:.12em;color:#0E4C92}
+.card h3{margin:20px 0;min-height:44px;font-family:"Shippori Mincho",serif;font-size:26px;font-weight:700;line-height:1.4;color:#0B1B2B}
+.card p{font-size:16px;line-height:1.9;color:#5A6878}
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
+.skill{padding-top:28px;border-top:2px solid #0E4C92}
+.skill .name{margin-top:16px;min-height:40px;font-family:"Shippori Mincho",serif;font-size:24px;font-weight:700;line-height:1.4;color:#0B1B2B}
+.note{margin:48px 0 0;max-width:880px;font-size:16px;line-height:1.9;color:#5A6878}
+.profile{margin:0;max-width:960px;font-family:"Shippori Mincho",serif;font-size:36px;font-weight:700;line-height:1.6;letter-spacing:.02em;color:#0B1B2B}
+.facts{margin:0;border-top:1px solid rgba(11,27,43,.12)}
+.fact{display:grid;grid-template-columns:260px 1fr;gap:32px;align-items:baseline;padding:28px 0;border-bottom:1px solid rgba(11,27,43,.1)}
+.fact dt{font-size:16px;font-weight:500;color:#5A6878}
+.fact dd{margin:0;font-size:16px;line-height:1.8;color:#0B1B2B}
+.fact.key dt{font-weight:700;color:#0E4C92}
+.fact.key dd{font-size:18px;font-weight:700}
+.apply .sec-k{margin-bottom:40px}
+.ft{padding:88px 120px 72px;background:#001722;color:#fff;font-size:15px;line-height:1.7}
+.ft-in{display:grid;grid-template-columns:256px 296px 176px minmax(0,1fr);gap:32px}
+.ft a{color:#fff}
+.ft a:hover{text-decoration:underline;text-underline-offset:4px}
+.ft-in>*+*{padding-left:32px;border-left:1px solid rgba(255,255,255,.16)}
+.ft-brand img{width:200px;height:auto;display:block}
+.ft-brand p{margin:24px 0 0}
+.ft-en{margin-top:10px;font:600 13px/1.8 "Space Grotesk",sans-serif;letter-spacing:.08em}
+.ft h2{margin:0;font:600 14px/1.7 "Space Grotesk","Zen Kaku Gothic New",sans-serif;letter-spacing:.06em}
+.ft ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.ft-legal{margin:32px 0 0}
+.ft-copy{margin:8px 0 0;font-size:14px}
+@media (max-width:1100px){
+.hd,.hero,.band,.plain,.ft{padding-left:40px;padding-right:40px}
+.cards{grid-template-columns:1fr}
+.card{min-height:0}
+.skills{grid-template-columns:repeat(2,1fr)}
+.ft-in{grid-template-columns:1fr 1fr}
 }
-
-body.recruit-page {
-  --recruit-brand: #33598c;
-  --recruit-brand-deep: #0e4c92;
-  --recruit-ink: #0b1b2b;
-  --recruit-muted: #3c4b5c;
-  --recruit-band: #f3f8fd;
-  --recruit-content: min(1240px, calc(100% - 40px));
-  font-size: 18px;
-}
-
-body.recruit-page .fslp-display {
-  font-size: clamp(52px, 5.2vw, 68px);
-}
-
-body.recruit-page .fslp-sub {
-  font-size: 15px;
-  margin-top: 10px;
-  margin-bottom: 32px;
-}
-
-body.recruit-page .fslp-hero {
-  padding: clamp(96px, 12vw, 140px) max(24px, 5vw) clamp(72px, 8vw, 104px);
-  min-height: 0;
-  display: block;
-  background: linear-gradient(180deg, #f3f8fd 0%, #fff 70%);
-}
-
-body.recruit-page .fslp-hero-copy {
-  max-width: 920px;
-  margin: 0 auto;
-  text-align: center;
-  opacity: 1 !important;
-  transform: none !important;
-  animation: none !important;
-}
-
-body.recruit-page .fslp-hero .fslp-kicker,
-body.recruit-page .fslp-hero .fslp-kicker-line,
-body.recruit-page .fslp-hero-title,
-body.recruit-page .fslp-hero .rc-hero-cta {
-  opacity: 1 !important;
-  transform: none !important;
-  animation: none !important;
-}
-
-body.recruit-page .fslp-hero .fslp-kicker {
-  justify-content: center;
-}
-
-body.recruit-page .fslp-hero-title {
-  font-size: clamp(40px, 5.8vw, 72px) !important;
-  line-height: 1.32 !important;
-  margin-bottom: 28px !important;
-}
-
-body.recruit-page .rc-hero-cta {
-  margin-top: 36px;
-  display: flex;
-  justify-content: center;
-}
-
-body.recruit-page .rc-btn-contact {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 64px;
-  padding: 16px 36px;
-  border-radius: 999px;
-  background: var(--recruit-brand-deep);
-  color: #fff !important;
-  font-size: 17px;
-  font-weight: 800;
-  letter-spacing: 0.02em;
-  box-shadow: 0 14px 32px rgba(14, 76, 146, 0.28);
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-body.recruit-page .rc-btn-contact:hover {
-  background: #0b3c7a;
-  color: #fff !important;
-  transform: translateY(-1px);
-}
-
-body.recruit-page .rc-btn-contact--ghost {
-  background: #fff;
-  color: var(--recruit-brand-deep) !important;
-  border: 2px solid var(--recruit-brand-deep);
-  box-shadow: none;
-}
-
-body.recruit-page .rc-btn-contact--ghost:hover {
-  background: var(--recruit-band);
-  color: var(--recruit-brand-deep) !important;
-}
-
-body.recruit-page .rc-section {
-  max-width: var(--recruit-content);
-  margin: 0 auto;
-  padding: 0 max(24px, 5vw) 104px;
-}
-
-body.recruit-page .rc-section--band {
-  max-width: none;
-  padding: 88px max(24px, 5vw);
-  background: var(--recruit-band);
-}
-
-body.recruit-page .rc-section--band .rc-section-inner {
-  max-width: var(--recruit-content);
-  margin: 0 auto;
-}
-
-body.recruit-page .rc-lead {
-  margin: 0 0 28px;
-  font-family: "Shippori Mincho", serif;
-  font-size: clamp(17px, 1.6vw, 20px);
-  font-weight: 600;
-  line-height: 1.85;
-  color: var(--recruit-muted);
-  max-width: 52em;
-}
-
-body.recruit-page .rc-cards {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 24px;
-}
-
-body.recruit-page .rc-card {
-  background: #fff;
-  border: 1px solid rgba(14, 76, 146, 0.12);
-  border-radius: 20px;
-  padding: 32px 28px;
-  box-shadow: 0 12px 28px rgba(11, 60, 122, 0.06);
-}
-
-body.recruit-page .rc-card-num {
-  font-family: Archivo, sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--recruit-brand-deep);
-  margin-bottom: 10px;
-}
-
-body.recruit-page .rc-card h3 {
-  margin: 0 0 12px;
-  font-family: "Shippori Mincho", serif;
-  font-size: 24px;
-  font-weight: 800;
-  line-height: 1.45;
-  color: var(--recruit-ink);
-}
-
-body.recruit-page .rc-card p {
-  margin: 0;
-  font-size: 17px;
-  font-weight: 500;
-  line-height: 1.85;
-  color: var(--recruit-muted);
-}
-
-body.recruit-page .rc-skill-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-  margin-bottom: 32px;
-}
-
-body.recruit-page .rc-skill {
-  background: #fff;
-  border-radius: 16px;
-  padding: 20px 16px;
-  text-align: center;
-  border: 1px solid rgba(14, 76, 146, 0.1);
-}
-
-body.recruit-page .rc-skill strong {
-  display: block;
-  font-family: "Shippori Mincho", serif;
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--recruit-brand-deep);
-  line-height: 1.4;
-}
-
-body.recruit-page .rc-appeal-box {
-  background: #fff;
-  border-left: 6px solid var(--recruit-brand-deep);
-  border-radius: 0 16px 16px 0;
-  padding: 24px 26px;
-}
-
-body.recruit-page .rc-appeal-box p {
-  margin: 0;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.95;
-  color: var(--recruit-ink);
-}
-
-body.recruit-page .rc-appeal-note {
-  margin: 14px 0 0;
-  font-size: 13px;
-  font-weight: 500;
-  color: #5a6878;
-  line-height: 1.7;
-}
-
-body.recruit-page .rc-profile-card {
-  background: linear-gradient(135deg, #fff 0%, #f6fbff 100%);
-  border: 1px solid rgba(14, 76, 146, 0.14);
-  border-radius: 20px;
-  padding: 32px 28px;
-  max-width: 760px;
-}
-
-body.recruit-page .rc-profile-card p {
-  margin: 0;
-  font-family: "Shippori Mincho", serif;
-  font-size: clamp(26px, 2.8vw, 34px);
-  font-weight: 800;
-  line-height: 1.55;
-  color: var(--recruit-ink);
-}
-
-body.recruit-page .rc-dl {
-  margin: 0;
-  border-top: 2px solid #d5e2ef;
-}
-
-body.recruit-page .rc-dl-row {
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr);
-  gap: 12px 28px;
-  padding: 26px 4px;
-  border-bottom: 2px solid #d5e2ef;
-}
-
-body.recruit-page .rc-dl-row dt {
-  font-size: 16px;
-  font-weight: 800;
-  letter-spacing: 0.06em;
-  color: var(--recruit-brand-deep);
-}
-
-body.recruit-page .rc-dl-row dd {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.8;
-  color: var(--recruit-ink);
-}
-
-body.recruit-page .rc-dl-row dd ul {
-  margin: 0;
-  padding-left: 1.1em;
-}
-
-body.recruit-page .rc-dl-row dd li {
-  margin: 0.35em 0;
-}
-
-body.recruit-page .rc-apply-band {
-  text-align: center;
-  padding: 96px max(24px, 5vw) 112px;
-  background: var(--recruit-ink);
-  color: #fff;
-}
-
-body.recruit-page .rc-apply-band h2 {
-  margin: 0 0 28px;
-  font-family: "Shippori Mincho", serif;
-  font-size: clamp(32px, 3.6vw, 42px);
-  font-weight: 800;
-}
-
-body.recruit-page .rc-apply-band p {
-  margin: 0 0 28px;
-  font-size: 15px;
-  font-weight: 500;
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-@media (max-width: 1024px) {
-  body.recruit-page .rc-cards {
-    grid-template-columns: 1fr;
-  }
-
-  body.recruit-page .rc-skill-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 720px) {
-  body.recruit-page .rc-dl-row {
-    grid-template-columns: 1fr;
-    gap: 6px;
-    padding: 18px 0;
-  }
-
-  body.recruit-page .rc-skill-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  body.recruit-page .rc-btn-contact {
-    width: 100%;
-    max-width: 360px;
-    text-align: center;
-  }
+@media (max-width:767px){
+.hd{height:64px;padding:0 24px}
+.hd-logo img{width:148px}
+.hd-nav{display:none}
+.hd-menu{display:block}
+.hd-menu summary{display:grid;place-items:center;width:44px;height:44px;list-style:none;cursor:pointer}
+.hd-menu summary::-webkit-details-marker{display:none}
+.hd-menu nav{position:absolute;top:64px;left:0;right:0;display:grid;padding:8px 24px 24px;background:#fff;border-bottom:1px solid rgba(11,27,43,.08)}
+.hd .hd-menu nav a{min-height:52px;font-size:16px;border-bottom:1px solid rgba(11,27,43,.08)}
+.hd .hd-menu nav a:last-child{margin-top:16px;justify-content:center;border:0}
+.hero{padding:72px 24px 80px}
+.kicker{margin-bottom:24px}
+.hero h1{font-size:36px;line-height:1.35}
+.hero h1 span{margin-top:8px;font-size:24px}
+.rule{width:40px;margin:36px 0}
+.btn{display:flex;width:100%}
+.band,.plain{padding:72px 24px}
+.sec-k{margin-bottom:32px}
+.cards{gap:20px}
+.card{padding:32px 24px}
+.card h3{margin:16px 0;min-height:0;font-size:22px}
+.card p{font-size:15px;line-height:1.85}
+.skills{grid-template-columns:1fr;gap:28px}
+.note{margin-top:36px;font-size:15px;line-height:1.85}
+.profile{font-size:28px}
+.fact{grid-template-columns:1fr;gap:8px;padding:20px 0}
+.fact dd{font-size:16px;line-height:1.7}
+.fact.key dd{font-size:16px}
+.apply .sec-k{margin-bottom:24px}
+.ft{padding:48px 24px}
+.ft-in{gap:36px 20px}
+.ft-in>*+*{padding-left:0;border:0}
+.ft-brand,.ft-dx{grid-column:1/-1}
 }
