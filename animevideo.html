@@ -7,7 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Archivo:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="animevideo-lp.css?v=9">
+  <link rel="stylesheet" href="animevideo-lp.css?v=14">
 </head>
 <body>
 <div class="tw">
@@ -17,13 +17,32 @@
 <details class="hd-menu"><summary aria-label="メニュー"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B1B2B" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M3 8h18M3 16h18"></path></svg></summary><nav aria-label="メニュー"><a href="index.html#services">SERVICE</a><a href="index.html#news">NEWS</a><a href="/lp/vau/index.html">記事</a><a href="index.html#footer">COMPANY</a><a href="#contact">CONTACT</a></nav></details>
 </div></header>
 
-<section class="hero"><div class="in">
-<span class="hero-mark" aria-hidden="true">04</span>
-<p class="en">EXPLANATION ANIME VIDEO</p>
-<h1>複雑な内容を、<br><em>誰にでも伝わる動画に。</em></h1>
-<p class="hero-lead">サービス紹介から社内研修・採用まで。</p>
-<a class="btn" href="#contact">まずは無料で相談する<span aria-hidden="true">→</span></a>
-</div></section>
+<section class="tw-explainer-hero" aria-labelledby="tw-explainer-hero-title" data-video-src="https://www.youtube-nocookie.com/embed/xmA9rGGEOB8">
+<div class="tw-explainer-hero__inner">
+<div class="tw-explainer-hero__copy">
+<p class="tw-explainer-hero__eyebrow">EXPLAINER ANIMATION VIDEO</p>
+<h1 class="tw-explainer-hero__title" id="tw-explainer-hero-title">
+<span class="tw-explainer-hero__title-line">複雑な内容を、</span>
+<span class="tw-explainer-hero__title-line tw-explainer-hero__title-line--accent">誰にでも伝わる</span>
+<span class="tw-explainer-hero__title-line">動画に。</span>
+</h1>
+<p class="tw-explainer-hero__lead">サービス紹介から社内研修・採用まで。</p>
+<a class="tw-explainer-hero__cta" href="#contact">まずは無料で相談する<span class="tw-explainer-hero__arrow" aria-hidden="true">→</span></a>
+</div>
+<figure class="tw-explainer-hero__visual">
+<div class="tw-explainer-hero__main-frame">
+<img class="tw-explainer-hero__image" src="assets/animevideo/explainer-hero-main.png" alt="解説アニメーションの人物" fetchpriority="high" decoding="async">
+<button class="tw-explainer-hero__play" type="button" aria-label="制作実績の動画を再生" hidden></button>
+</div>
+<div class="tw-explainer-hero__sub-frame">
+<img class="tw-explainer-hero__image" src="assets/animevideo/explainer-hero-sub.png" alt="" decoding="async">
+</div>
+</figure>
+</div>
+<dialog class="tw-explainer-hero__dialog" aria-label="制作実績の動画">
+<button class="tw-explainer-hero__close" type="button" aria-label="動画を閉じる">×</button>
+</dialog>
+</section>
 
 <section class="sec" id="service"><div class="in split">
 <div class="lab"><p class="lab-ja">説明用アニメ動画とは</p><p class="en">CONCEPT</p></div>
@@ -623,6 +642,54 @@
       var menu = a.closest("details");
       if (menu) menu.open = false;
     });
+  });
+})();
+</script>
+<script>
+(() => {
+  const hero = document.querySelector(".tw-explainer-hero");
+  if (!hero) return;
+  const videoSrc = hero.dataset.videoSrc && hero.dataset.videoSrc.trim();
+  const play = hero.querySelector(".tw-explainer-hero__play");
+  const dialog = hero.querySelector(".tw-explainer-hero__dialog");
+  const close = hero.querySelector(".tw-explainer-hero__close");
+  if (!videoSrc || !play || !dialog || !close || typeof dialog.showModal !== "function") return;
+  let url;
+  try {
+    url = new URL(videoSrc, document.baseURI);
+    if (!["https:", "http:"].includes(url.protocol)) return;
+  } catch (e) { return; }
+  const isVideoFile = /\.(mp4|webm|ogv)$/i.test(url.pathname);
+  const isEmbed =
+    (["www.youtube.com", "www.youtube-nocookie.com"].includes(url.hostname) && url.pathname.startsWith("/embed/")) ||
+    (url.hostname === "player.vimeo.com" && url.pathname.startsWith("/video/"));
+  if (!isVideoFile && !isEmbed) return;
+  play.hidden = false;
+  play.addEventListener("click", () => {
+    const media = document.createElement(isVideoFile ? "video" : "iframe");
+    media.className = "tw-explainer-hero__media";
+    if (isVideoFile) {
+      media.controls = true;
+      media.playsInline = true;
+      media.autoplay = true;
+    } else {
+      url.searchParams.set("autoplay", "1");
+      media.title = "TSUTA-WORLD 制作実績";
+      media.allow = "autoplay; fullscreen; picture-in-picture";
+      media.allowFullscreen = true;
+    }
+    media.src = url.href;
+    dialog.appendChild(media);
+    dialog.showModal();
+  });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    const media = dialog.querySelector(".tw-explainer-hero__media");
+    if (media) media.remove();
+    play.focus();
   });
 })();
 </script>

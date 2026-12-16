@@ -100,16 +100,17 @@ container-type:inline-size;background:#FFFFFF;color:var(--ink);font-family:"Zen 
 
 /* approach */
 .ap{padding-block:160px 140px}
-.ap-g{display:grid;grid-template-columns:5fr 7fr;gap:80px;align-items:center}
+.ap-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
 .ap .ser{font-family:var(--ser);font-style:italic;font-size:44px;line-height:1.1;color:var(--ac)}
 .ap .sub{margin-top:12px;font-size:15px;letter-spacing:.06em;color:var(--ac)}
-.ap h2{margin-top:56px;font-family:var(--min);font-weight:800;font-size:88px;line-height:1.14}
-.ap .bd{margin-top:56px}
-.ap-vis{position:relative;min-height:520px}
-.ap-vis img{width:100%;height:auto}
-.quote{position:absolute;left:-80px;bottom:48px;width:min(460px,70%);padding:56px 56px 48px;background:#FFFFFF;box-shadow:0 24px 60px rgba(11,27,43,.12)}
-.quote p{font-family:var(--min);font-weight:600;font-size:36px;line-height:1.5}
-.quote span{display:block;margin-top:32px;font-family:var(--en);font-size:12px;letter-spacing:.24em;line-height:1.4;color:var(--sub)}
+.ap h2{margin-top:56px;font-family:var(--min);font-weight:800;font-size:72px;line-height:1.2}
+.ap .bd{margin-top:40px;max-width:22em}
+.ap-vis{min-height:0}
+.ap-ph{position:relative;overflow:hidden;aspect-ratio:760/460}
+.ap-ph img{position:absolute;width:calc(100% * 1024 / 760);height:calc(100% * 1024 / 460);max-width:none;object-fit:fill;left:calc(100% * -140 / 760);top:calc(100% * -280 / 460)}
+.quote{margin-top:28px;padding:0;background:transparent;box-shadow:none}
+.quote p{font-family:var(--min);font-weight:600;font-size:28px;line-height:1.6}
+.quote span{display:block;margin-top:12px;font-family:var(--en);font-size:12px;letter-spacing:.24em;line-height:1.4;color:var(--sub)}
 
 /* cta */
 .cta{background:linear-gradient(120deg,#f3f9fd,#e8f3fa)}
@@ -206,9 +207,9 @@ container-type:inline-size;background:#FFFFFF;color:var(--ink);font-family:"Zen 
 .ap .ser{font-size:36px}
 .ap h2{margin-top:40px;font-size:min(48px,11cqi)}
 .ap .bd{margin-top:32px;font-size:14px}
-.ap-vis{min-height:0;margin-top:40px}
-.quote{position:relative;left:auto;bottom:auto;width:auto;margin:-56px 16px 0;padding:36px 28px}
-.quote p{font-size:26px}
+.ap-vis{margin-top:40px}
+.quote{margin-top:20px}
+.quote p{font-size:24px}
 .cta-in{padding-block:96px}
 .scr{font-size:30px}
 .cta h2{font-size:44px}
