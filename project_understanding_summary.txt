@@ -1,5 +1,11 @@
 # Project Understanding Summary
 
+## Recent edits (2026-12-17)
+- `lp/vau/eigyoudx/index.html` curriculum is now one list, same as the other training pages. The three STEP blocks, chapter accordions, and topic drawings are gone. All 47 lectures stay in order (1-1 through 17-16), with the same wording. The header no longer says 3ステップ; it says 全17章, and 総研修時間 10時間11分 stays. The 「はじめに」 line stays above the list. Styles: `ol.ed-cur-list` in `video-dx-lp.css?v=29`. VIDEO DX pages are unchanged.
+
+## Recent edits (2026-12-17)
+- Training curricula that used category cards are now one numbered list. Category headings and the small drawings are gone. Lecture wording and numbers are unchanged. Pages: `lp/vau/markeai.html` (21), `salesaidx.html` (21), `backoffiseai.html` (20), `engeneer_creative.html` (23), `kanriaidx/index.html` (20), `createai.html` (30). On the production and engineer pages, lectures that had been filed under a theme out of numeric order now run 1 through the last number. Styles: `ol.eng-cur-list` / `ol.cr-cur-list` in `video-dx-lp.css?v=28`. 営業DX (`eigyoudx`, step/chapter accordions) and VIDEO DX (`video-dx`, `video-dx-elerning`) were not part of this card layout and are unchanged.
+
 ## Recent edits (2026-12-16)
 - Creative & marketing hero (`creative-marketing.html`) now matches the side-by-side reference: pale blue panel, label, two-line headline (second line blue), lead, navy 「まずは無料で相談する」 button, and a rounded photo on the right. Photo is `assets/creative-marketing/hero-desk.jpg` (the supplied desk shot). The old angled camera frame is gone. Below 860px the photo stacks under the text. Styles in `creative-marketing-lp.css?v=23`.
 

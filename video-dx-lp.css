@@ -1090,6 +1090,33 @@ body.create-ai-lp-page .cr-spin { animation: cr-spin 1.4s linear infinite; }
   body.create-ai-lp-page .cr-cur li { padding: 12px 0; }
 }
 
+/* One continuous curriculum list (no category cards) */
+:is(body.engeneer-creative-lp-page, body.kanri-ai-lp-page, body.marke-ai-lp-page, body.backoffise-ai-lp-page, body.sales-dx-lp-page) ol.eng-cur-list,
+body.create-ai-lp-page ol.cr-cur-list {
+  list-style: none;
+  margin: 36px 0 0;
+  padding: 8px 32px;
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 27, 43, 0.08);
+  border-radius: 8px;
+}
+:is(body.engeneer-creative-lp-page, body.kanri-ai-lp-page, body.marke-ai-lp-page, body.backoffise-ai-lp-page, body.sales-dx-lp-page) ol.eng-cur-list li,
+body.create-ai-lp-page ol.cr-cur-list li {
+  border-top: 0;
+  border-bottom: 1px solid rgba(11, 27, 43, 0.06);
+}
+:is(body.engeneer-creative-lp-page, body.kanri-ai-lp-page, body.marke-ai-lp-page, body.backoffise-ai-lp-page, body.sales-dx-lp-page) ol.eng-cur-list li:last-child,
+body.create-ai-lp-page ol.cr-cur-list li:last-child {
+  border-bottom: 0;
+}
+@media (max-width: 760px) {
+  :is(body.engeneer-creative-lp-page, body.kanri-ai-lp-page, body.marke-ai-lp-page, body.backoffise-ai-lp-page, body.sales-dx-lp-page) ol.eng-cur-list,
+  body.create-ai-lp-page ol.cr-cur-list {
+    margin-top: 28px;
+    padding: 4px 18px;
+  }
+}
+
 /* Sales DX LP curriculum: steps > chapters > lessons */
 body.eigyo-dx-lp-page .ed-cur {
   background: #F4F7FB;
@@ -1378,4 +1405,39 @@ body.eigyo-dx-lp-page .ed-cur-code {
   body.eigyo-dx-lp-page .ed-cur-ch--wide ol { grid-template-columns: 1fr; }
   body.eigyo-dx-lp-page .ed-cur-ch--wide li:nth-child(2) { border-top: 1px solid rgba(11, 27, 43, 0.06); }
   body.eigyo-dx-lp-page .ed-cur-ch li { grid-template-columns: 44px minmax(0, 1fr); }
+}
+
+body.eigyo-dx-lp-page ol.ed-cur-list {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 8px 32px;
+  background: #FFFFFF;
+  border: 1px solid rgba(11, 27, 43, 0.08);
+  border-radius: 8px;
+}
+body.eigyo-dx-lp-page ol.ed-cur-list li {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 8px;
+  padding: 13px 0;
+  border-bottom: 1px solid rgba(11, 27, 43, 0.06);
+  font-size: 15px;
+  line-height: 1.7;
+  color: #0B1B2B;
+}
+body.eigyo-dx-lp-page ol.ed-cur-list li:last-child { border-bottom: 0; }
+body.eigyo-dx-lp-page ol.ed-cur-list .ed-cur-code {
+  font-weight: 700;
+  color: #0E4C92;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 760px) {
+  body.eigyo-dx-lp-page ol.ed-cur-list {
+    margin-top: 22px;
+    padding: 4px 18px;
+  }
+  body.eigyo-dx-lp-page ol.ed-cur-list li {
+    grid-template-columns: 52px minmax(0, 1fr);
+    padding: 12px 0;
+  }
 }
